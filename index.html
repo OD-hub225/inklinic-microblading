@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&family=Amiri&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0a;--card:#141311;--line:rgba(212,175,95,.2);--gold:#d4af5f;--gold2:#f3dc9a;--gold3:#9c7428;--ivory:#f4ede0;--mute:#a39d91;--g:linear-gradient(120deg,#8a6420,#d9b465 30%,#f6e3a6 50%,#c99a3e 70%,#8a6420);--r:18px;--e:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -37,12 +37,15 @@ h2{font-size:clamp(32px,4.6vw,56px);margin:18px 0 18px}
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:50;transition:.4s}
 nav.s{background:rgba(10,10,10,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:82px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;font-family:Cinzel;letter-spacing:.22em;font-size:14px}
 .brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
 .links{display:flex;gap:34px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
 .links a{color:var(--mute);transition:.3s}.links a:hover{color:var(--gold2)}
+.nav-r{display:flex;gap:12px;align-items:center}
 nav .btn{padding:12px 22px}
+.lang{padding:10px 16px;border:1px solid var(--line);border-radius:100px;font:500 14px Tajawal,Jost,sans-serif;transition:.3s;color:var(--gold2)}
+.lang:hover{border-color:var(--gold)}
 /* hero */
 .hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
 .glow{position:absolute;width:900px;height:900px;right:-260px;top:-180px;background:radial-gradient(circle,rgba(212,175,95,.15),transparent 62%);animation:float 12s ease-in-out infinite;pointer-events:none}
@@ -53,8 +56,9 @@ nav .btn{padding:12px 22px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 54px}
 .stats{display:flex;gap:46px}
 .stats div{font-family:Cinzel;font-size:34px;color:var(--gold2);line-height:1}
+.stats i{font-style:normal}
 .stats span{display:block;font:400 11px Jost;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);margin-top:10px}
-.badge svg{width:100%;max-width:470px;display:block;margin:auto;overflow:visible;filter:drop-shadow(0 0 40px rgba(212,175,95,.15))}
+.badge svg{direction:ltr;width:100%;max-width:470px;display:block;margin:auto;overflow:visible;filter:drop-shadow(0 0 40px rgba(212,175,95,.15))}
 .spin{transform-origin:200px 200px;animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hb path{fill:none;stroke-linecap:round}
@@ -66,7 +70,7 @@ nav .btn{padding:12px 22px}
 .marquee div{display:inline-flex;gap:46px;animation:mq 34s linear infinite;font-family:Cinzel;font-size:clamp(22px,3vw,38px);letter-spacing:.08em}
 .marquee span:nth-child(4n+1){color:transparent;-webkit-text-stroke:1px var(--gold)}
 .marquee i{color:var(--gold);font-style:normal}
-@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes mqr{to{transform:translateX(50%)}}
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
 .quote{font-size:clamp(30px,3.6vw,48px);line-height:1.25}
@@ -98,7 +102,7 @@ nav .btn{padding:12px 22px}
 .callout{margin-top:50px;padding:30px 34px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(120deg,rgba(212,175,95,.1),rgba(212,175,95,.02));display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .callout p{max-width:680px;color:var(--mute)}.callout strong{color:var(--ivory);font-weight:500}
 /* results */
-.ba{position:relative;aspect-ratio:16/7;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at center,#1d1a15,#0c0b0a 75%);user-select:none;touch-action:pan-y;cursor:ew-resize;margin-top:50px;--p:50%}
+.ba{position:relative;aspect-ratio:16/7;border-radius:24px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y;cursor:ew-resize;margin-top:50px;--p:50%;direction:ltr}
 .ba svg{position:absolute;inset:0;width:100%;height:100%}
 .ba .after{clip-path:inset(0 0 0 var(--p))}
 .ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:1px;background:var(--gold);pointer-events:none}
@@ -120,7 +124,7 @@ nav .btn{padding:12px 22px}
 /* faq */
 .faq{max-width:820px;margin:50px auto 0}
 .q{border-bottom:1px solid var(--line)}
-.q button{width:100%;text-align:left;padding:24px 0;display:flex;justify-content:space-between;gap:20px;font-family:Cinzel;font-size:18px}
+.q button{width:100%;text-align:start;padding:24px 0;display:flex;justify-content:space-between;gap:20px;font-family:Cinzel;font-size:18px}
 .q button span{color:var(--gold);transition:.4s var(--e);font-size:22px;line-height:1}
 .q.o button span{transform:rotate(45deg)}
 .q>div{display:grid;grid-template-rows:0fr;transition:.5s var(--e)}
@@ -135,7 +139,6 @@ footer li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px 
 footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
 #since{color:var(--gold2)}
 .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px}
-@media(max-width:800px){.fgrid{grid-template-columns:1fr;gap:34px}}
 .mbar{display:none}
 /* booking drawer */
 .bk{position:fixed;inset:0;z-index:100;visibility:hidden;transition:visibility 0s .6s}
@@ -154,7 +157,7 @@ footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
 #stepName{font-size:11.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-top:12px}
 .pb{flex:1;overflow-y:auto;padding:28px 30px}
 .pane{display:none}.pane.on{display:block;animation:pin .6s var(--e)}
-@keyframes pin{from{opacity:0;transform:translateX(30px)}}
+@keyframes pin{from{opacity:0;transform:translateX(30px)}}@keyframes pinr{from{opacity:0;transform:translateX(-30px)}}
 .pane h3{font-size:26px;margin-bottom:4px}
 .pane>p{color:var(--mute);margin-bottom:22px;font-size:15px}
 .opt{display:flex;gap:16px;align-items:center;padding:17px 20px;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;cursor:pointer;transition:.3s;background:var(--card);position:relative}
@@ -165,11 +168,11 @@ footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
 .ck{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold3);flex:none;display:grid;place-items:center;transition:.3s}
 .opt.sel .ck{background:var(--g);border-color:transparent}.opt.sel .ck:after{content:"✓";color:#111;font-size:12px;font-weight:600}
 .opt .t{flex:1}.opt .t b{display:block;font-weight:500}.opt .t small{color:var(--mute);font-size:13px}
-.opt .r{font-family:Cinzel;color:var(--gold2);text-align:right;font-size:15px}
+.opt .r{font-family:Cinzel;color:var(--gold2);text-align:end;font-size:15px}
 .lbl{font-size:11.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute);margin:26px 0 12px}
 .dates{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
 .dates::-webkit-scrollbar{height:4px}.dates::-webkit-scrollbar-thumb{background:var(--gold3);border-radius:4px}
-.d{flex:none;width:66px;padding:10px 0;text-align:center;border:1px solid var(--line);border-radius:14px;scroll-snap-align:start;transition:.3s}
+.d{flex:none;width:68px;padding:10px 0;text-align:center;border:1px solid var(--line);border-radius:14px;scroll-snap-align:start;transition:.3s}
 .d small{display:block;font-size:10.5px;letter-spacing:.15em;color:var(--mute);text-transform:uppercase}
 .d b{display:block;font-family:Cinzel;font-size:22px;font-weight:500}
 .d:hover:not(:disabled){border-color:var(--gold)}
@@ -191,7 +194,7 @@ footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
 .row b{color:var(--ivory);font-weight:400;white-space:nowrap}
 .row.tot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
 .due{font-family:Cinzel;color:var(--gold2);font-size:22px}
-.note{font-size:13.5px;color:var(--mute);padding:14px 16px;border-left:2px solid var(--gold);background:rgba(212,175,95,.05);border-radius:0 10px 10px 0;margin-top:16px}
+.note{font-size:13.5px;color:var(--mute);padding:14px 16px;border-inline-start:2px solid var(--gold);background:rgba(212,175,95,.05);border-radius:10px;margin-top:16px}
 .note b{color:var(--gold2);font-weight:500}
 .agree{display:flex;gap:12px;font-size:14px;color:var(--mute);margin-top:20px;align-items:flex-start;cursor:pointer}
 .agree input{accent-color:#d4af5f;width:18px;height:18px;margin-top:3px;flex:none}
@@ -206,10 +209,26 @@ footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
 .tick circle,.tick path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.2s var(--e) forwards}
 .tick path{stroke-width:3;animation-delay:.6s}
 .ref{font-family:Cinzel;font-size:28px;letter-spacing:.18em;margin:8px 0 22px}
-.done .sum{text-align:left}
+.done .sum{text-align:start}
 .done .cta{justify-content:center;margin:26px 0 0}
+/* ===== Arabic / RTL ===== */
+[dir=rtl] body{font-family:Tajawal,system-ui,sans-serif;font-weight:400;font-size:17px}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] h4,[dir=rtl] .it,[dir=rtl] .q button,[dir=rtl] .price,[dir=rtl] .stats div,[dir=rtl] .due,[dir=rtl] .opt .r,[dir=rtl] .d b,[dir=rtl] .pf .tt b,[dir=rtl] .svc .n,[dir=rtl] .marquee div{font-family:Amiri,serif;font-style:normal}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-weight:700;line-height:1.4}
+[dir=rtl] .eyebrow,[dir=rtl] .stats span,[dir=rtl] .pillar h4,[dir=rtl] footer h5,[dir=rtl] .btn{font-family:Tajawal,sans-serif}
+[dir=rtl] .eyebrow{font-size:14px}[dir=rtl] .btn{font-size:15px}[dir=rtl] .stats span,[dir=rtl] .meta small,[dir=rtl] .lbl,[dir=rtl] .f label{font-size:13.5px}
+[dir=rtl] *:not(.brand):not(.ref){letter-spacing:0!important}
+[dir=rtl] .panel{right:auto;left:0;border-left:0;border-right:1px solid var(--line);transform:translateX(-100%)}
+[dir=rtl] .bk.open .panel{transform:none}
+[dir=rtl] .prog i:after{transform-origin:right}
+[dir=rtl] .marquee div{animation-name:mqr}
+[dir=rtl] .pillar:hover{transform:translateX(-6px)}
+[dir=rtl] .svc:hover .go{transform:rotate(45deg)}
+[dir=rtl] .pane.on{animation-name:pinr}
+[dir=rtl] #fPhone,[dir=rtl] #fEmail{direction:ltr;text-align:right}
 @media(max-width:1000px){.branches{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.hero-in,.about{grid-template-columns:1fr;gap:40px}.badge{order:-1;max-width:300px;margin:auto}.steps{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr;gap:34px}}
 @media(max-width:600px){section{padding:84px 0}.branches,.steps{grid-template-columns:1fr}.stats{gap:26px}.stats div{font-size:28px}.slots{grid-template-columns:repeat(3,1fr)}.pb,.phd{padding-left:20px;padding-right:20px}.pf{padding:14px 20px}.ba{aspect-ratio:4/3}nav .btn{display:none}
 .mbar{display:flex;position:fixed;left:4%;right:4%;bottom:14px;z-index:40}.mbar .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.draw{stroke-dashoffset:0}.pow{opacity:1}}
@@ -219,23 +238,23 @@ footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
 
 <nav id="nav"><div class="wrap">
   <a href="#" class="brand"><img src="logo.jpg" alt="Inklinic logo">INKLINIC</a>
-  <div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#results">Results</a><a href="#branches">Branches</a><a href="#faq">FAQ</a></div>
-  <button class="btn btn-gold" data-book>Book now</button>
+  <div class="links"><a href="#about" data-t="n1">About</a><a href="#services" data-t="n2">Services</a><a href="#results" data-t="n3">Results</a><a href="#branches" data-t="n4">Branches</a><a href="#faq" data-t="n5">FAQ</a></div>
+  <div class="nav-r"><button class="lang" id="langBtn" aria-label="Switch language">العربية</button><button class="btn btn-gold" data-book data-t="book">Book now</button></div>
 </div></nav>
 
 <header class="hero">
   <div class="glow"></div>
   <div class="wrap hero-in">
     <div>
-      <p class="eyebrow reveal">Permanent makeup studio · Cairo</p>
-      <h1 class="reveal">The art of the <span class="gold">perfect brow</span></h1>
-      <p class="it tag reveal">When the line is too fine.</p>
-      <p class="lead reveal">Hyper-realistic microblading, powder brows and lip blush — mapped to your face and healed to look like you were born with them.</p>
-      <div class="cta reveal"><button class="btn btn-gold" data-book>Book your appointment →</button><a href="#services" class="btn btn-line">Explore services</a></div>
+      <p class="eyebrow reveal" data-t="h_eye">Permanent makeup studio · Cairo</p>
+      <h1 class="reveal" data-t="h_t">The art of the <span class="gold">perfect brow</span></h1>
+      <p class="it tag reveal" data-t="tag">When the line is too fine.</p>
+      <p class="lead reveal" data-t="h_lead">Hyper-realistic microblading, powder brows and lip blush — mapped to your face and healed to look like you were born with them.</p>
+      <div class="cta reveal"><button class="btn btn-gold" data-book data-t="h_cta">Book your appointment →</button><a href="#services" class="btn btn-line" data-t="h_exp">Explore services</a></div>
       <div class="stats reveal">
-        <div><b data-count="563">0</b>K+<span>Instagram family</span></div>
-        <div><b data-count="4">0</b><span>Cairo branches</span></div>
-        <div><b data-count="1500">0</b>+<span>Posted results</span></div>
+        <div><b data-count="563">0</b><i data-t="k">K+</i><span data-t="s1">Instagram family</span></div>
+        <div><b data-count="4">0</b><span data-t="s2">Cairo branches</span></div>
+        <div><b data-count="1500">0</b><i>+</i><span data-t="s3">Posted results</span></div>
       </div>
     </div>
     <div class="badge reveal">
@@ -246,7 +265,8 @@ footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
           <radialGradient id="vig"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
           <filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .18 0 0 0 0 .11 0 0 0 1.5 -.62"/></filter>
           <filter id="soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
-          <filter id="soft3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter><filter id="soft2"><feGaussianBlur stdDeviation="1.6"/></filter>
+          <filter id="soft3" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+          <filter id="soft2"><feGaussianBlur stdDeviation="1.6"/></filter>
           <filter id="hblur"><feGaussianBlur stdDeviation=".28"/></filter>
           <clipPath id="lens"><circle cx="200" cy="200" r="125"/></clipPath>
           <path id="circ" d="M200 200m-150 0a150 150 0 1 1 300 0a150 150 0 1 1-300 0"/>
@@ -269,109 +289,108 @@ footer li a{transition:.3s}footer li a:hover{color:var(--gold2)}
 
 <section id="about"><div class="wrap about">
   <div class="reveal">
-    <p class="eyebrow">Who we are</p>
-    <p class="quote it" style="margin-top:22px">“We don’t draw brows. We <span class="gold">design</span> them — one fine line at a time.”</p>
+    <p class="eyebrow" data-t="a_eye">Who we are</p>
+    <p class="quote it" style="margin-top:22px" data-t="a_q">“We don’t draw brows. We <span class="gold">design</span> them — one fine line at a time.”</p>
   </div>
   <div>
-    <p class="lead reveal">Inklinic is a Cairo permanent-makeup studio devoted to one craft: lines so fine they look like they grew there. From El Merghany and Heliopolis to Maadi and Mohandessin, a community of over half a million follows our work every day.</p>
+    <p class="lead reveal" data-t="a_lead">Inklinic is a Cairo permanent-makeup studio devoted to one craft: lines so fine they look like they grew there. From El Merghany and Heliopolis to Maadi and Mohandessin, a community of over half a million follows our work every day.</p>
     <div class="pillars">
-      <div class="pillar reveal"><b>I</b><div><h4>Mapped to your face</h4><p>Every shape is measured and sketched with you before a single stroke.</p></div></div>
-      <div class="pillar reveal"><b>II</b><div><h4>Clean, calm, careful</h4><p>Sterile single-use tools and a relaxed, private setting in every branch.</p></div></div>
-      <div class="pillar reveal"><b>III</b><div><h4>Results that heal true</h4><p>Pigments matched to your skin tone so colour stays natural as it settles.</p></div></div>
+      <div class="pillar reveal"><b>I</b><div><h4 data-t="p1h">Mapped to your face</h4><p data-t="p1p">Every shape is measured and sketched with you before a single stroke.</p></div></div>
+      <div class="pillar reveal"><b>II</b><div><h4 data-t="p2h">Clean, calm, careful</h4><p data-t="p2p">Sterile single-use tools and a relaxed, private setting in every branch.</p></div></div>
+      <div class="pillar reveal"><b>III</b><div><h4 data-t="p3h">Results that heal true</h4><p data-t="p3p">Pigments matched to your skin tone so colour stays natural as it settles.</p></div></div>
     </div>
   </div>
 </div></section>
 
 <section id="services" style="padding-top:40px"><div class="wrap">
-  <div class="center"><p class="eyebrow reveal">Services</p><h2 class="reveal">Signature <span class="gold">treatments</span></h2><p class="lead reveal">Choose a treatment, pick your branch and secure your time with a small deposit — deducted from your final price.</p></div>
+  <div class="center"><p class="eyebrow reveal" data-t="sv_eye">Services</p><h2 class="reveal" data-t="sv_h">Signature <span class="gold">treatments</span></h2><p class="lead reveal" data-t="sv_lead">Choose a treatment, pick your branch and secure your time with a small deposit — deducted from your final price.</p></div>
   <div class="grid" id="svcGrid"></div>
 </div></section>
 
 <section style="padding-top:40px"><div class="wrap">
-  <p class="eyebrow reveal">How booking works</p><h2 class="reveal">Four steps to <span class="gold">flawless</span></h2>
+  <p class="eyebrow reveal" data-t="pr_eye">How booking works</p><h2 class="reveal" data-t="pr_h">Four steps to <span class="gold">flawless</span></h2>
   <div class="steps">
-    <div class="step reveal"><h4>Choose your branch</h4><p>El Merghany, Heliopolis, Maadi or Mohandessin — whichever is closest.</p></div>
-    <div class="step reveal"><h4>Pick treatment &amp; time</h4><p>See live availability and choose the slot that suits you.</p></div>
-    <div class="step reveal"><h4>Secure with a deposit</h4><p>Pay a small deposit online by card, wallet, InstaPay or Fawry.</p></div>
-    <div class="step reveal"><h4>Arrive &amp; relax</h4><p>We send a reminder the day before. The deposit comes off your bill.</p></div>
+    <div class="step reveal"><h4 data-t="st1h">Choose your branch</h4><p data-t="st1p">El Merghany, Heliopolis, Maadi or Mohandessin — whichever is closest.</p></div>
+    <div class="step reveal"><h4 data-t="st2h">Pick treatment &amp; time</h4><p data-t="st2p">See live availability and choose the slot that suits you.</p></div>
+    <div class="step reveal"><h4 data-t="st3h">Secure with a deposit</h4><p data-t="st3p">Pay a small deposit online by card, wallet, InstaPay or Fawry.</p></div>
+    <div class="step reveal"><h4 data-t="st4h">Arrive &amp; relax</h4><p data-t="st4p">We send a reminder the day before. The deposit comes off your bill.</p></div>
   </div>
-  <div class="callout reveal"><p><strong>Why a deposit?</strong> Every session reserves an artist for up to 2.5 hours. Your deposit holds that time for you alone, is fully deducted on the day, and can be moved free of charge with 48 hours’ notice.</p><button class="btn btn-gold" data-book>Reserve my slot</button></div>
+  <div class="callout reveal"><p data-t="co"><strong>Why a deposit?</strong> Every session reserves an artist for up to 2.5 hours. Your deposit holds that time for you alone, is fully deducted on the day, and can be moved free of charge with 48 hours’ notice.</p><button class="btn btn-gold" data-book data-t="co_b">Reserve my slot</button></div>
 </div></section>
 
 <section id="results" style="padding-top:40px"><div class="wrap">
-  <div class="center"><p class="eyebrow reveal">Results</p><h2 class="reveal">From sparse to <span class="gold">sculpted</span></h2><p class="lead reveal">Drag to compare. Then see 1,500+ real healed results on our Instagram.</p></div>
+  <div class="center"><p class="eyebrow reveal" data-t="r_eye">Results</p><h2 class="reveal" data-t="r_h">From sparse to <span class="gold">sculpted</span></h2><p class="lead reveal" data-t="r_lead">Drag to compare. Then see 1,500+ real healed results on our Instagram.</p></div>
   <div class="ba reveal" id="ba">
     <svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet" id="baBefore"></svg>
     <svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid meet" class="after" id="baAfter"></svg>
     <div class="bar"></div>
-    <label style="left:22px">Before</label><label style="right:22px">After · illustration</label>
+    <label style="left:22px" data-t="before">Before</label><label style="right:22px" data-t="after">After · illustration</label>
   </div>
-  <div class="center" style="margin-top:34px"><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.instagram.com/inklinic_microblading/">View real results on Instagram ↗</a></div>
+  <div class="center" style="margin-top:34px"><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.instagram.com/inklinic_microblading/" data-t="r_ig">View real results on Instagram ↗</a></div>
 </div></section>
 
 <section id="branches" style="padding-top:40px"><div class="wrap">
-  <div class="center"><p class="eyebrow reveal">Our branches</p><h2 class="reveal">Four studios, <span class="gold">one standard</span></h2></div>
+  <div class="center"><p class="eyebrow reveal" data-t="b_eye">Our branches</p><h2 class="reveal" data-t="b_h">Four studios, <span class="gold">one standard</span></h2></div>
   <div class="branches" id="brGrid"></div>
 </div></section>
 
 <section id="faq" style="padding-top:40px"><div class="wrap">
-  <div class="center"><p class="eyebrow reveal">Good to know</p><h2 class="reveal">Deposit &amp; <span class="gold">booking policy</span></h2></div>
+  <div class="center"><p class="eyebrow reveal" data-t="f_eye">Good to know</p><h2 class="reveal" data-t="f_h">Deposit &amp; <span class="gold">booking policy</span></h2></div>
   <div class="faq" id="faqList"></div>
 </div></section>
 
 <div class="band"><div class="wrap">
-  <p class="it reveal" style="font-size:clamp(26px,3vw,38px);color:var(--gold2)">When the line is too fine.</p>
-  <h2 class="reveal">Your new brows are <span class="gold">one booking away</span></h2>
-  <div class="cta reveal" style="justify-content:center;margin-bottom:0"><button class="btn btn-gold" data-book>Book your appointment →</button></div>
+  <p class="it reveal" style="font-size:clamp(26px,3vw,38px);color:var(--gold2)" data-t="tag">When the line is too fine.</p>
+  <h2 class="reveal" data-t="band_h">Your new brows are <span class="gold">one booking away</span></h2>
+  <div class="cta reveal" style="justify-content:center;margin-bottom:0"><button class="btn btn-gold" data-book data-t="h_cta">Book your appointment →</button></div>
 </div></div>
 
 <footer><div class="wrap fgrid">
   <div><a href="#" class="brand"><img src="logo.jpg" alt="">INKLINIC</a>
-    <p class="it" style="font-size:20px;color:var(--gold2);margin:14px 0 6px">When the line is too fine.</p>
-    <p>Permanent makeup studio · Cairo, since <span id="since"></span></p>
-    <a href="https://www.instagram.com/inklinic_microblading/" target="_blank" rel="noopener" style="color:var(--gold)">@inklinic_microblading ↗</a></div>
-  <div><h5>Branches</h5><ul id="fBranches"></ul></div>
-  <div><h5>Visit</h5><p id="fHours"></p><p>Card · Wallets · InstaPay · Fawry</p><button class="chip g" data-book style="margin-top:16px">Book online</button></div>
-</div><div class="wrap fbot"><span>© 2026 Inklinic Microblading</span><span>Deposit deducted on the day · reschedule with 48h notice</span></div></footer>
+    <p class="it" style="font-size:20px;color:var(--gold2);margin:14px 0 6px" data-t="tag">When the line is too fine.</p>
+    <p id="fSince"></p>
+    <a href="https://www.instagram.com/inklinic_microblading/" target="_blank" rel="noopener" style="color:var(--gold)" dir="ltr">@inklinic_microblading ↗</a></div>
+  <div><h5 data-t="ft_br">Branches</h5><ul id="fBranches"></ul></div>
+  <div><h5 data-t="ft_v">Visit</h5><p id="fHours"></p><p data-t="ft_pay">Card · Wallets · InstaPay · Fawry</p><button class="chip g" data-book style="margin-top:16px" data-t="ft_book">Book online</button></div>
+</div><div class="wrap fbot"><span data-t="ft_c">© 2026 Inklinic Microblading</span><span data-t="ft_pol">Deposit deducted on the day · reschedule with 48h notice</span></div></footer>
 
-<div class="mbar"><button class="btn btn-gold" data-book>Book appointment</button></div>
+<div class="mbar"><button class="btn btn-gold" data-book data-t="book2">Book appointment</button></div>
 
 <!-- BOOKING -->
 <div class="bk" id="bk" role="dialog" aria-modal="true" aria-label="Book an appointment">
   <div class="ov" data-close></div>
   <div class="panel">
     <div class="phd">
-      <div class="top"><h3 style="font-size:20px">Book at <span class="gold">Inklinic</span></h3><button class="x" data-close aria-label="Close">×</button></div>
+      <div class="top"><h3 style="font-size:20px" data-t="bk_h">Book at <span class="gold">Inklinic</span></h3><button class="x" data-close aria-label="Close">×</button></div>
       <div class="prog"><i></i><i></i><i></i><i></i><i></i></div>
       <p id="stepName"></p>
     </div>
     <div class="pb">
-      <div class="pane"><h3>Choose a branch</h3><p>All branches offer the full menu of treatments.</p><div id="bBranches"></div></div>
-      <div class="pane"><h3>Select treatment</h3><p>Choose one or combine treatments in a single visit.</p><div id="bSvcs"></div>
-        <p class="lbl">Aftercare products · optional</p><div id="bProds"></div></div>
-      <div class="pane"><h3>Date &amp; time</h3><p id="slotHint"></p><p class="lbl" style="margin-top:0">Date</p><div class="dates" id="bDates"></div><p class="lbl">Available times</p><div class="slots" id="bSlots"></div></div>
-      <div class="pane"><h3>Your details</h3><p>We’ll send your confirmation and a reminder the day before.</p>
+      <div class="pane"><h3 data-t="b0h">Choose a branch</h3><p data-t="b0p">All branches offer the full menu of treatments.</p><div id="bBranches"></div></div>
+      <div class="pane"><h3 data-t="b1h">Select treatment</h3><p data-t="b1p">Choose one or combine treatments in a single visit.</p><div id="bSvcs"></div>
+        <p class="lbl" data-t="b1l">Aftercare products · optional</p><div id="bProds"></div></div>
+      <div class="pane"><h3 data-t="b2h">Date &amp; time</h3><p id="slotHint"></p><p class="lbl" style="margin-top:0" data-t="b2d">Date</p><div class="dates" id="bDates"></div><p class="lbl" data-t="b2t">Available times</p><div class="slots" id="bSlots"></div></div>
+      <div class="pane"><h3 data-t="b3h">Your details</h3><p data-t="b3p">We’ll send your confirmation and a reminder the day before.</p>
         <form id="bForm" onsubmit="return false">
-          <div class="f"><label for="fName">Full name</label><input id="fName" autocomplete="name"><div class="err">Please enter your name.</div></div>
-          <div class="f"><label for="fPhone">Mobile (WhatsApp)</label><input id="fPhone" type="tel" inputmode="tel" placeholder="01x xxxx xxxx" autocomplete="tel"><div class="err">Enter a valid Egyptian mobile number.</div></div>
-          <div class="f"><label for="fEmail">Email · optional</label><input id="fEmail" type="email" autocomplete="email"><div class="err">Check your email address.</div></div>
-          <div class="f"><label for="fNotes">Notes · optional</label><textarea id="fNotes" rows="3" placeholder="Previous permanent makeup, allergies, preferred shape…"></textarea></div>
+          <div class="f"><label for="fName" data-t="l_name">Full name</label><input id="fName" autocomplete="name"><div class="err" data-t="e_name">Please enter your name.</div></div>
+          <div class="f"><label for="fPhone" data-t="l_phone">Mobile (WhatsApp)</label><input id="fPhone" type="tel" inputmode="tel" placeholder="01x xxxx xxxx" autocomplete="tel"><div class="err" data-t="e_phone">Enter a valid Egyptian mobile number.</div></div>
+          <div class="f"><label for="fEmail" data-t="l_email">Email · optional</label><input id="fEmail" type="email" autocomplete="email"><div class="err" data-t="e_email">Check your email address.</div></div>
+          <div class="f"><label for="fNotes" data-t="l_notes">Notes · optional</label><textarea id="fNotes" rows="3" data-tp="ph_notes" placeholder="Previous permanent makeup, allergies, preferred shape…"></textarea></div>
         </form></div>
-      <div class="pane"><h3>Secure your slot</h3><p>Pay your deposit now; the balance is paid at the branch.</p>
+      <div class="pane"><h3 data-t="b4h">Secure your slot</h3><p data-t="b4p">Pay your deposit now; the balance is paid at the branch.</p>
         <div class="sum" id="bSum"></div>
-        <p class="lbl">Payment method</p><div id="bPay"></div><div class="note" id="payNote"></div>
-        <label class="agree"><input type="checkbox" id="agree"><span>I agree to the deposit policy: the deposit is deducted from my treatment price, can be moved once with 48 hours’ notice, and is non-refundable for late cancellations or no-shows.</span></label></div>
+        <p class="lbl" data-t="b4l">Payment method</p><div id="bPay"></div><div class="note" id="payNote"></div>
+        <label class="agree"><input type="checkbox" id="agree"><span data-t="agree">I agree to the deposit policy: the deposit is deducted from my treatment price, can be moved once with 48 hours’ notice, and is non-refundable for late cancellations or no-shows.</span></label></div>
       <div class="pane done" id="bDone"></div>
     </div>
-    <div class="pf"><div class="tt" id="ftxt"></div><button class="btn btn-line" id="back">Back</button><button class="btn btn-gold" id="next">Continue</button></div>
-    <div class="proc"><div class="ring"></div><p class="it" style="font-size:22px">Securing your deposit…</p><small>Encrypted, secure checkout</small></div>
+    <div class="pf"><div class="tt" id="ftxt"></div><button class="btn btn-line" id="back"></button><button class="btn btn-gold" id="next"></button></div>
+    <div class="proc"><div class="ring"></div><p class="it" style="font-size:22px" data-t="pr1">Securing your deposit…</p><small data-t="pr2">Encrypted, secure checkout</small></div>
   </div>
 </div>
 
 <script>
 /* ======= EDIT YOUR BUSINESS DATA HERE ======= */
 const CONFIG={
-  currency:'EGP',
   since:'',                                  // year Inklinic opened, e.g. '2018' — shown in the footer
   deposit:{rate:.25,min:500,round:50},      // deposit = 25% of treatments, min EGP 500, rounded to 50
   hours:{open:11,close:21,step:30},          // opening hours (24h) and slot interval in minutes
@@ -380,45 +399,120 @@ const CONFIG={
   instapay:'inklinic@instapay',              // your InstaPay address
   paymentEndpoint:'',                        // your backend URL that returns {checkoutUrl} (Paymob / Fawry). Empty = demo mode
   branches:[
-    {id:'merghany',name:'El Merghany',ar:'الميرغني · كلية البنات',area:'Heliopolis · near Kolleyet El Banat',phone:'01555840113'},
-    {id:'heliopolis',name:'Masr El Gedida',ar:'مصر الجديدة',area:'Heliopolis, Cairo',phone:'01011688877'},
-    {id:'maadi',name:'Maadi',ar:'المعادي',area:'Maadi, Cairo',phone:'01066622030'},
-    {id:'mohandessin',name:'Mohandessin',ar:'المهندسين',area:'Mohandessin, Giza',phone:'01092222344'}],
+    {id:'merghany',name:'El Merghany',area:'Heliopolis · near Kolleyet El Banat',phone:'01555840113',ar:{name:'الميرغني',area:'مصر الجديدة · بجوار كلية البنات'}},
+    {id:'heliopolis',name:'Masr El Gedida',area:'Heliopolis, Cairo',phone:'01011688877',ar:{name:'مصر الجديدة',area:'مصر الجديدة، القاهرة'}},
+    {id:'maadi',name:'Maadi',area:'Maadi, Cairo',phone:'01066622030',ar:{name:'المعادي',area:'المعادي، القاهرة'}},
+    {id:'mohandessin',name:'Mohandessin',area:'Mohandessin, Giza',phone:'01092222344',ar:{name:'المهندسين',area:'المهندسين، الجيزة'}}],
   services:[
-    {id:'mb',name:'Microblading',desc:'Hand-drawn hair strokes so fine they blend with your natural brows. Ideal for sparse or uneven brows.',dur:150,price:4500},
-    {id:'pb',name:'Powder Brows',desc:'A soft, misty ombré finish — like perfectly filled-in brows, every morning. Suits all skin types.',dur:120,price:5000},
-    {id:'cb',name:'Combo Brows',desc:'Fine strokes at the front, powder shading through the tail. Dimension with definition.',dur:150,price:5500},
-    {id:'lb',name:'Lip Blush',desc:'Restores natural colour and a defined contour for fuller-looking, healthy lips.',dur:120,price:5000},
-    {id:'el',name:'Eyeliner',desc:'A lash-line enhancement or subtle wing that never smudges or fades by noon.',dur:90,price:3500},
-    {id:'tu',name:'Perfecting Touch-up',desc:'Refines and seals your result 6–8 weeks after your first session.',dur:60,price:1500}],
+    {id:'mb',name:'Microblading',desc:'Hand-drawn hair strokes so fine they blend with your natural brows. Ideal for sparse or uneven brows.',dur:150,price:4500,
+      ar:{name:'مايكروبليدنج',desc:'شعيرات مرسومة يدوياً بدقة متناهية تندمج مع حواجبك الطبيعية، ومثالية للحواجب الخفيفة أو غير المتناسقة.'}},
+    {id:'pb',name:'Powder Brows',desc:'A soft, misty ombré finish — like perfectly filled-in brows, every morning. Suits all skin types.',dur:120,price:5000,
+      ar:{name:'حواجب البودرة',desc:'تظليل ناعم ومتدرّج يمنحكِ حواجب مرسومة بإتقان كل صباح، ويناسب جميع أنواع البشرة.'}},
+    {id:'cb',name:'Combo Brows',desc:'Fine strokes at the front, powder shading through the tail. Dimension with definition.',dur:150,price:5500,
+      ar:{name:'حواجب كومبو',desc:'شعيرات دقيقة في بداية الحاجب وتظليل بودرة حتى نهايته، لعمق وتحديد في آنٍ واحد.'}},
+    {id:'lb',name:'Lip Blush',desc:'Restores natural colour and a defined contour for fuller-looking, healthy lips.',dur:120,price:5000,
+      ar:{name:'توريد الشفاه',desc:'يعيد للشفاه لونها الطبيعي ويرسم حدودها بوضوح، لتبدو أكثر امتلاءً وحيوية.'}},
+    {id:'el',name:'Eyeliner',desc:'A lash-line enhancement or subtle wing that never smudges or fades by noon.',dur:90,price:3500,
+      ar:{name:'آيلاينر دائم',desc:'تحديد ناعم لخط الرموش أو رسمة آيلاينر خفيفة لا تسيح ولا تبهت طوال اليوم.'}},
+    {id:'tu',name:'Perfecting Touch-up',desc:'Refines and seals your result 6–8 weeks after your first session.',dur:60,price:1500,
+      ar:{name:'جلسة اللمسة النهائية',desc:'تُكمل النتيجة وتثبّتها بعد ٦ إلى ٨ أسابيع من جلستك الأولى.'}}],
   products:[
-    {id:'kit',name:'Aftercare Healing Kit',sub:'Balm, cleanser & guide',price:650},
-    {id:'balm',name:'Healing Balm',sub:'Speeds up gentle healing',price:350},
-    {id:'serum',name:'Brow Growth Serum',sub:'Nourishes natural hairs',price:450}],
+    {id:'kit',name:'Aftercare Healing Kit',sub:'Balm, cleanser & guide',price:650,ar:{name:'مجموعة العناية بعد الجلسة',sub:'كريم ومنظّف ودليل للعناية'}},
+    {id:'balm',name:'Healing Balm',sub:'Speeds up gentle healing',price:350,ar:{name:'كريم الالتئام',sub:'يساعد على تعافٍ أسرع وألطف'}},
+    {id:'serum',name:'Brow Growth Serum',sub:'Nourishes natural hairs',price:450,ar:{name:'سيروم تكثيف الحواجب',sub:'يغذّي الشعيرات الطبيعية'}}],
   pay:[
-    {id:'card',name:'Debit / credit card',sub:'Visa · Mastercard · Meeza — instant confirmation'},
-    {id:'wallet',name:'Mobile wallet',sub:'Vodafone Cash · Etisalat Cash · Orange Cash'},
-    {id:'instapay',name:'InstaPay',sub:'Bank transfer — confirmed once received'},
-    {id:'fawry',name:'Fawry',sub:'Pay at any Fawry outlet with a reference code'}]
+    {id:'card',name:'Debit / credit card',sub:'Visa · Mastercard · Meeza — instant confirmation',ar:{name:'بطاقة بنكية',sub:'فيزا · ماستركارد · ميزة — تأكيد فوري'}},
+    {id:'wallet',name:'Mobile wallet',sub:'Vodafone Cash · Etisalat Cash · Orange Cash',ar:{name:'محفظة إلكترونية',sub:'فودافون كاش · اتصالات كاش · أورنج كاش'}},
+    {id:'instapay',name:'InstaPay',sub:'Bank transfer — confirmed once received',ar:{name:'إنستاباي',sub:'تحويل بنكي — يتأكد الحجز فور الاستلام'}},
+    {id:'fawry',name:'Fawry',sub:'Pay at any Fawry outlet with a reference code',ar:{name:'فوري',sub:'ادفعي من أي منفذ فوري بكود مرجعي'}}]
 };
-const FAQ=[
-  ['Why do you ask for a deposit?','Each appointment reserves an artist for up to 2.5 hours. The deposit holds that time for you and is fully deducted from your treatment price on the day.'],
-  ['Can I reschedule?','Yes. Reschedule free of charge up to 48 hours before your appointment and your deposit moves with you (once per booking). Just WhatsApp your branch with your booking reference.'],
-  ['What if I cancel late or miss my appointment?','Cancellations within 48 hours and no-shows forfeit the deposit, so the time can be offered to another client.'],
-  ['How do I pay the rest?','The remaining balance is paid at the branch after your session — cash, card or InstaPay.'],
-  ['How should I prepare?','Avoid caffeine, alcohol and blood thinners for 24 hours before, and skip tinting or waxing your brows for a week. Your artist will walk you through aftercare.']];
+const FAQ={
+  en:[['Why do you ask for a deposit?','Each appointment reserves an artist for up to 2.5 hours. The deposit holds that time for you and is fully deducted from your treatment price on the day.'],
+    ['Can I reschedule?','Yes. Reschedule free of charge up to 48 hours before your appointment and your deposit moves with you (once per booking). Just WhatsApp your branch with your booking reference.'],
+    ['What if I cancel late or miss my appointment?','Cancellations within 48 hours and no-shows forfeit the deposit, so the time can be offered to another client.'],
+    ['How do I pay the rest?','The remaining balance is paid at the branch after your session — cash, card or InstaPay.'],
+    ['How should I prepare?','Avoid caffeine, alcohol and blood thinners for 24 hours before, and skip tinting or waxing your brows for a week. Your artist will walk you through aftercare.']],
+  ar:[['لماذا نطلب عربوناً؟','كل موعد يحجز وقت أحد خبرائنا لمدة قد تصل إلى ساعتين ونصف. العربون يضمن لكِ هذا الوقت، ويُخصم بالكامل من سعر الجلسة يوم الموعد.'],
+    ['هل يمكنني تغيير موعدي؟','بالتأكيد. يمكنكِ تغيير الموعد مجاناً حتى ٤٨ ساعة قبله، وينتقل العربون معكِ (مرة واحدة لكل حجز). فقط راسلي الفرع على واتساب برقم الحجز.'],
+    ['ماذا لو ألغيت متأخراً أو لم أحضر؟','في حالة الإلغاء خلال آخر ٤٨ ساعة أو عدم الحضور لا يُسترد العربون، حتى نتمكن من منح الموعد لعميلة أخرى.'],
+    ['كيف أدفع باقي المبلغ؟','يُدفع المبلغ المتبقي في الفرع بعد الجلسة — نقداً أو بالبطاقة أو عبر إنستاباي.'],
+    ['كيف أستعد للجلسة؟','تجنّبي الكافيين والكحول ومميّعات الدم قبل الجلسة بـ٢٤ ساعة، ولا تصبغي حواجبك أو تزيليها بالشمع قبلها بأسبوع. وسيشرح لكِ خبيرنا خطوات العناية بعد الجلسة.']]};
+
+/* ======= Arabic copy for the static page (English lives in the HTML) ======= */
+const AR={
+  n1:'من نحن',n2:'الخدمات',n3:'النتائج',n4:'الفروع',n5:'الأسئلة الشائعة',book:'احجزي الآن',
+  h_eye:'استوديو المكياج الدائم · القاهرة',h_t:'فنّ <span class="gold">الحواجب المثالية</span>',tag:'خطوطٌ أدقّ من أن تُرى.',
+  h_lead:'مايكروبليدنج بواقعية مذهلة، وحواجب البودرة، وتوريد الشفاه — مصمَّمة لتناسب ملامح وجهك، وتبدو بعد التعافي طبيعية تماماً وكأنها خُلقت معكِ.',
+  h_cta:'احجزي موعدك ←',h_exp:'اكتشفي خدماتنا',k:' ألف+',s1:'متابعة على إنستجرام',s2:'فروع في القاهرة',s3:'نتيجة منشورة',
+  a_eye:'من نحن',a_q:'«نحن لا نرسم الحواجب، بل <span class="gold">نصمّمها</span> — خطاً دقيقاً تلو الآخر.»',
+  a_lead:'Inklinic استوديو للمكياج الدائم في القاهرة، كرّس نفسه لحرفة واحدة: خطوط بالغة الدقة تبدو وكأنها نبتت طبيعياً. من الميرغني ومصر الجديدة إلى المعادي والمهندسين، يتابع أعمالنا يومياً أكثر من نصف مليون شخص.',
+  p1h:'مصمَّمة على ملامحك',p1p:'نقيس الشكل ونرسمه معكِ قبل أول لمسة.',p2h:'نظافة وهدوء وعناية',p2p:'أدوات معقّمة تُستخدم لمرة واحدة، وأجواء هادئة وخاصة في كل فرع.',p3h:'نتائج تدوم بجمالها',p3p:'ألوان مختارة بعناية لتناسب درجة بشرتك، فتبقى طبيعية بعد التعافي.',
+  sv_eye:'ما نقدّمه',sv_h:'خدماتنا <span class="gold">المميزة</span>',sv_lead:'اختاري الخدمة والفرع، وثبّتي موعدك بعربون بسيط يُخصم من السعر النهائي.',
+  pr_eye:'كيف تحجزين',pr_h:'أربع خطوات نحو <span class="gold">إطلالة مثالية</span>',
+  st1h:'اختاري الفرع',st1p:'الميرغني أو مصر الجديدة أو المعادي أو المهندسين — الأقرب إليكِ.',
+  st2h:'حدّدي الخدمة والموعد',st2p:'شاهدي المواعيد المتاحة لحظياً واختاري ما يناسبك.',
+  st3h:'ثبّتي حجزك بعربون',st3p:'ادفعي عربوناً بسيطاً أونلاين بالبطاقة أو المحفظة الإلكترونية أو إنستاباي أو فوري.',
+  st4h:'احضري واسترخي',st4p:'نرسل لكِ تذكيراً قبل الموعد بيوم، ويُخصم العربون من الفاتورة.',
+  co:'<strong>لماذا العربون؟</strong> كل جلسة تحجز وقت أحد خبرائنا لمدة قد تصل إلى ساعتين ونصف. العربون يضمن لكِ هذا الوقت وحدكِ، ويُخصم بالكامل يوم الجلسة، ويمكن نقله مجاناً بإشعار قبل ٤٨ ساعة.',co_b:'احجزي موعدي',
+  r_eye:'النتائج',r_h:'الفرق <span class="gold">يتحدث عن نفسه</span>',r_lead:'اسحبي للمقارنة، ثم شاهدي أكثر من ١٬٥٠٠ نتيجة حقيقية على إنستجرام.',before:'قبل',after:'بعد · رسم توضيحي',r_ig:'شاهدي النتائج الحقيقية على إنستجرام ↖',
+  b_eye:'فروعنا',b_h:'أربعة فروع، <span class="gold">والجودة واحدة</span>',
+  f_eye:'معلومات تهمّك',f_h:'سياسة <span class="gold">الحجز والعربون</span>',
+  band_h:'إطلالتك الجديدة تبدأ <span class="gold">بحجز واحد</span>',
+  ft_br:'الفروع',ft_v:'زورينا',ft_pay:'بطاقات · محافظ إلكترونية · إنستاباي · فوري',ft_book:'احجزي أونلاين',ft_c:'© ٢٠٢٦ Inklinic Microblading',ft_pol:'يُخصم العربون يوم الجلسة · تغيير الموعد بإشعار قبل ٤٨ ساعة',book2:'احجزي موعدك',
+  bk_h:'احجزي في <span class="gold">Inklinic</span>',
+  b0h:'اختاري الفرع',b0p:'جميع الفروع تقدّم كل الخدمات.',b1h:'اختاري الخدمة',b1p:'اختاري خدمة واحدة أو أكثر في زيارة واحدة.',b1l:'منتجات العناية · اختياري',
+  b2h:'التاريخ والوقت',b2d:'التاريخ',b2t:'المواعيد المتاحة',b3h:'بياناتك',b3p:'سنرسل لكِ تأكيد الحجز وتذكيراً قبل الموعد بيوم.',
+  l_name:'الاسم بالكامل',l_phone:'رقم الموبايل (واتساب)',l_email:'البريد الإلكتروني · اختياري',l_notes:'ملاحظات · اختياري',
+  e_name:'من فضلك اكتبي اسمك.',e_phone:'أدخلي رقم موبايل مصري صحيح.',e_email:'تأكدي من البريد الإلكتروني.',ph_notes:'مكياج دائم سابق، حساسية، شكل مفضّل…',
+  b4h:'ثبّتي موعدك',b4p:'ادفعي العربون الآن، والباقي في الفرع.',b4l:'طريقة الدفع',
+  agree:'أوافق على سياسة العربون: يُخصم من سعر الخدمة، ويمكن نقله مرة واحدة بإشعار قبل ٤٨ ساعة، ولا يُسترد في حالة الإلغاء المتأخر أو عدم الحضور.',
+  pr1:'جارٍ تأكيد العربون…',pr2:'دفع آمن ومشفّر'};
+
+/* ======= strings used by the booking engine ======= */
+const UI={
+ en:{steps:['Branch','Treatment','Date & time','Your details','Deposit'],step:(n,s)=>`Step ${n} of 5 · ${s}`,done:'Booking complete',from:'From',depBook:d=>`${d} deposit to book`,bookHere:'Book here',wa:'WhatsApp',dir:'Directions',
+  paidNow:' (paid now)',tTotal:'Treatment total',dep:'Deposit · deducted on the day',bal:'Balance at branch',due:'Due now',dueFoot:'Deposit due now',cont:'Continue',back:'Back',pay:a=>`Pay ${a}`,
+  hint:(d,b)=>`${d} session at ${b}. Times shown in Cairo time.`,none:'No availability for this combination — try another date, branch or fewer treatments.',
+  notes:{card:()=>'You’ll complete payment on a secure, encrypted checkout. Your booking is <b>confirmed instantly</b>.',wallet:()=>'Approve the payment from your mobile wallet. Your booking is <b>confirmed instantly</b>.',instapay:i=>`Transfer to <b>${i}</b> and send the receipt on WhatsApp. Your slot is <b>held for 2 hours</b>.`,fawry:()=>'You’ll receive a Fawry reference code. Pay at any outlet within <b>24 hours</b> to keep your slot.'},
+  demo:'<br><br><b>Demo mode</b> — no real charge is made until a payment gateway is connected.',
+  okEye:'Deposit received',pendEye:'Slot reserved',okH:f=>`You’re booked, ${f}.`,pendH:f=>`Almost there, ${f}.`,rT:'Treatment',rB:'Branch',rD:'Date',rTm:'Time',rPaid:p=>`Paid (${p})`,rTo:p=>`To pay (${p})`,
+  okNote:'A reminder will reach you on WhatsApp 24 hours before. Need to move it? Message us at least 48 hours ahead.',
+  ipNote:(a,i)=>`Transfer <b>${a}</b> to <b>${i}</b> and send the receipt to the branch on WhatsApp within 2 hours.`,fwNote:(c,a)=>`Your Fawry reference is <b>${c}</b>. Pay <b>${a}</b> at any Fawry outlet within 24 hours.`,
+  cal:'Add to calendar',waB:b=>`WhatsApp ${b}`,msg:(b,r,n,d,t,nm,a,p)=>`Hello Inklinic ${b}! Booking ${r}: ${n} on ${d} at ${t}. Name: ${nm}. Deposit ${a} via ${p}.`,
+  err:'We couldn’t start the payment. Please try again or call the branch.',
+  hours:(o,c,cl)=>`${o} – ${c} · ${cl?'Closed '+cl:'Open daily'}`,since:y=>`Permanent makeup studio · Cairo, since <span id="since">${y}</span>`,addYear:'[add year]',
+  days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],title:'Inklinic Microblading — When the line is too fine',langBtn:'العربية'},
+ ar:{steps:['الفرع','الخدمة','التاريخ والوقت','بياناتك','العربون'],step:(n,s)=>`الخطوة ${ad(n)} من ٥ · ${s}`,done:'تم الحجز',from:'يبدأ من',depBook:d=>`عربون الحجز ${d}`,bookHere:'احجزي هنا',wa:'واتساب',dir:'الخريطة',
+  paidNow:' (يُدفع الآن)',tTotal:'إجمالي الخدمات',dep:'العربون · يُخصم يوم الجلسة',bal:'المتبقي في الفرع',due:'المطلوب الآن',dueFoot:'العربون المطلوب الآن',cont:'متابعة',back:'رجوع',pay:a=>`ادفعي ${a}`,
+  hint:(d,b)=>`جلسة مدتها ${d} في فرع ${b}. المواعيد بتوقيت القاهرة.`,none:'لا توجد مواعيد متاحة لهذا الاختيار — جرّبي تاريخاً أو فرعاً آخر، أو قلّلي عدد الخدمات.',
+  notes:{card:()=>'ستُكملين الدفع عبر صفحة دفع آمنة ومشفّرة، ويتأكد حجزك <b>فوراً</b>.',wallet:()=>'وافقي على الدفع من محفظتك الإلكترونية، ويتأكد حجزك <b>فوراً</b>.',instapay:i=>`حوّلي العربون إلى <b>${i}</b> وأرسلي الإيصال على واتساب، وسنحتفظ بموعدك <b>لمدة ساعتين</b>.`,fawry:()=>'سيصلكِ كود فوري، ادفعي من أي منفذ خلال <b>٢٤ ساعة</b> للاحتفاظ بموعدك.'},
+  demo:'<br><br><b>وضع تجريبي</b> — لن يُخصم أي مبلغ حتى يتم ربط بوابة الدفع.',
+  okEye:'تم استلام العربون',pendEye:'تم حجز الموعد مبدئياً',okH:f=>`تم حجزك يا ${f}!`,pendH:f=>`خطوة أخيرة يا ${f}`,rT:'الخدمة',rB:'الفرع',rD:'التاريخ',rTm:'الوقت',rPaid:p=>`المدفوع (${p})`,rTo:p=>`المطلوب (${p})`,
+  okNote:'سيصلكِ تذكير على واتساب قبل الموعد بـ٢٤ ساعة. تحتاجين لتغيير الموعد؟ راسلينا قبله بـ٤٨ ساعة على الأقل.',
+  ipNote:(a,i)=>`حوّلي <b>${a}</b> إلى <b>${i}</b> وأرسلي الإيصال للفرع على واتساب خلال ساعتين.`,fwNote:(c,a)=>`كود فوري الخاص بكِ: <b>${c}</b>. ادفعي <b>${a}</b> من أي منفذ فوري خلال ٢٤ ساعة.`,
+  cal:'أضيفي إلى التقويم',waB:b=>`واتساب فرع ${b}`,msg:(b,r,n,d,t,nm,a,p)=>`مرحباً Inklinic فرع ${b}! حجز رقم ${r}: ${n} يوم ${d} الساعة ${t}. الاسم: ${nm}. العربون ${a} عبر ${p}.`,
+  err:'تعذّر بدء عملية الدفع. حاولي مرة أخرى أو اتصلي بالفرع.',
+  hours:(o,c,cl)=>`${cl?'':'يومياً '}من ${o} حتى ${c}${cl?' · مغلق يوم '+cl:''}`,since:y=>`استوديو المكياج الدائم · القاهرة، منذ <span id="since">${y}</span>`,addYear:'[أضف السنة]',
+  days:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],title:'Inklinic Microblading — خطوطٌ أدقّ من أن تُرى',langBtn:'English'}};
 
 /* ======= helpers ======= */
+let LANG='en';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const fmt=n=>CONFIG.currency+' '+n.toLocaleString('en-US');
+const tr=k=>UI[LANG][k],isAr=()=>LANG==='ar',lz=o=>isAr()&&o.ar?{...o,...o.ar}:o;
+const ad=s=>isAr()?String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]):String(s);
+const num=n=>n.toLocaleString(isAr()?'ar-EG':'en-US');
+const fmt=n=>isAr()?num(n)+' ج.م':'EGP '+num(n);
 const p2=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
-const t12=m=>{let h=Math.floor(m/60);const a=h>=12?'PM':'AM';h=h%12||12;return h+':'+p2(m%60)+' '+a};
-const hm=m=>Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':'');
-const dLong=k=>new Date(k+'T00:00').toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long'});
+const t12=m=>{let h=Math.floor(m/60);const a=h>=12?(isAr()?'م':'PM'):(isAr()?'ص':'AM');h=h%12||12;return ad(h+':'+p2(m%60))+' '+a};
+const hm=m=>{const h=Math.floor(m/60),mm=m%60;if(!isAr())return h+'h'+(mm?' '+mm+'m':'');
+  const H=h==1?'ساعة':h==2?'ساعتان':h>2&&h<11?ad(h)+' ساعات':h?ad(h)+' ساعة':'',M=mm==30?'نصف':mm==15?'ربع':mm?ad(mm)+' دقيقة':'';
+  return H&&M?H+' و'+M:H||M};
+const dLong=k=>new Date(k+'T00:00').toLocaleDateString(isAr()?'ar-EG':'en-US',{weekday:'long',day:'numeric',month:'long'});
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const svc=id=>CONFIG.services.find(s=>s.id===id),prod=id=>CONFIG.products.find(p=>p.id===id),branch=id=>CONFIG.branches.find(b=>b.id===id);
+const svc=id=>lz(CONFIG.services.find(s=>s.id===id)),prod=id=>lz(CONFIG.products.find(p=>p.id===id)),branch=id=>lz(CONFIG.branches.find(b=>b.id===id));
 const depOf=t=>{if(!t)return 0;const d=CONFIG.deposit;return Math.min(t,Math.max(d.min,Math.round(t*d.rate/d.round)*d.round))};
+const maps=b=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Inklinic Microblading '+b.name+' '+b.area);
 const LS='ink_bookings',MEM=[];
 const load=()=>{try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return MEM}};
 const store=b=>{try{localStorage.setItem(LS,JSON.stringify([...load(),b]))}catch(e){MEM.push(b)}};
@@ -451,47 +545,49 @@ function eye(w,seed){  // closed eye: lid shading, crease, lash line and lashes
   return s+'</g>'}
 $('#heroFace').innerHTML=eye(230,1)+hairBrow({w:230,n:420,seed:5,anim:true,delay:600});
 const SKIN=`<rect width="800" height="350" fill="url(#skin)"/><rect width="800" height="350" filter="url(#grain)" opacity=".55"/><ellipse cx="400" cy="250" rx="30" ry="150" fill="#6e4632" fill-opacity=".1" filter="url(#soft3)"/>`;
-const face=o=>SKIN+[['translate(362,118) scale(-1,1)',1,o.s1],['translate(438,118)',2,o.s2]].map(([tr,e,s])=>`<g transform="${tr}">${eye(230,e)}${hairBrow({w:230,seed:s,...o})}</g>`).join('');
+const face=o=>SKIN+[['translate(362,118) scale(-1,1)',1,o.s1],['translate(438,118)',2,o.s2]].map(([tf,e,s])=>`<g transform="${tf}">${eye(230,e)}${hairBrow({w:230,seed:s,...o})}</g>`).join('');
 $('#baBefore').innerHTML=face({n:120,sparse:.55,light:1,s1:3,s2:9});
 $('#baAfter').innerHTML=face({n:420,s1:11,s2:21});
-/* footer */
-const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-$('#since').textContent=CONFIG.since||'[add year]';
-$('#fBranches').innerHTML=CONFIG.branches.map(b=>`<li><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Inklinic Microblading '+b.name+' '+b.area)}">${b.name}</a><a href="tel:${b.phone}">${b.phone}</a></li>`).join('');
-$('#fHours').textContent=`${t12(CONFIG.hours.open*60)} – ${t12(CONFIG.hours.close*60)} · `+(CONFIG.closedDays.length?'Closed '+CONFIG.closedDays.map(d=>DN[d]).join(', '):'Open daily');
-
-/* ======= page content ======= */
-$('#mq').innerHTML=(CONFIG.services.map(s=>`<span>${s.name}</span><i>✦</i>`).join('')).repeat(4);
-$('#svcGrid').innerHTML=CONFIG.services.map((s,i)=>`<article class="svc reveal"><span class="n">0${i+1} · ${hm(s.dur)}</span><h3>${s.name}</h3><p>${s.desc}</p><div class="meta"><div><small>From</small><span class="price">${fmt(s.price)}</span><small>${fmt(depOf(s.price))} deposit to book</small></div><button class="go" data-book="${s.id}" aria-label="Book ${s.name}">→</button></div></article>`).join('');
-const pinIco='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-$('#brGrid').innerHTML=CONFIG.branches.map(b=>`<div class="br reveal"><span class="pin">${pinIco}</span><h3>${b.name}</h3><span class="ar" dir="rtl">${b.ar}</span><small>${b.area}</small><a class="tel" href="tel:${b.phone}">${b.phone.replace(/(\d{3})(\d{4})(\d{4})/,'$1 $2 $3')}</a><div class="acts"><button class="chip g" data-book-branch="${b.id}">Book here</button><a class="chip" target="_blank" rel="noopener" href="https://wa.me/2${b.phone}">WhatsApp</a><a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Inklinic Microblading '+b.name+' '+b.area)}">Directions</a></div></div>`).join('');
-$('#faqList').innerHTML=FAQ.map(([q,a])=>`<div class="q reveal"><button aria-expanded="false">${q}<span>+</span></button><div><p><span>${a}</span></p></div></div>`).join('');
-$('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.parentElement.classList.toggle('o');b.setAttribute('aria-expanded',o)});
 
 /* ======= motion ======= */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');io.unobserve(el);
-  $$('[data-count]',el).forEach(c=>{const to=+c.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800);c.textContent=Math.round(to*(1-(1-k)**3)).toLocaleString('en-US');k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)});
+  $$('[data-count]',el).forEach(c=>{const to=+c.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800);c.textContent=num(Math.round(to*(1-(1-k)**3)));k<1?requestAnimationFrame(f):c.dataset.done=1};requestAnimationFrame(f)});
   if(el.id==='ba'){let v=88;const f=()=>{v+=(50-v)*.06;el.style.setProperty('--p',v+'%');Math.abs(v-50)>.2&&!el.dataset.touched&&requestAnimationFrame(f)};setTimeout(f,300)}
 }),{threshold:.15});
-$$('.reveal').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('reveal'));el.style.transitionDelay=Math.min(sib.indexOf(el),6)*90+'ms';io.observe(el)});
+const watch=el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('reveal'));el.style.transitionDelay=Math.min(sib.indexOf(el),6)*90+'ms';io.observe(el)};
+$$('.reveal').forEach(watch);
 addEventListener('scroll',()=>$('#nav').classList.toggle('s',scrollY>40),{passive:true});
 $('#svcGrid').addEventListener('pointermove',e=>{const c=e.target.closest('.svc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
 const ba=$('#ba'),setP=x=>{const r=ba.getBoundingClientRect();ba.dataset.touched=1;ba.style.setProperty('--p',Math.min(100,Math.max(0,(x-r.left)/r.width*100))+'%')};
 ba.addEventListener('pointerdown',e=>{setP(e.clientX);ba.onpointermove=ev=>setP(ev.clientX)});
 addEventListener('pointerup',()=>ba.onpointermove=null);
+$('#faqList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.parentElement.classList.toggle('o');b.setAttribute('aria-expanded',o)});
+
+/* ======= page content (re-rendered on language switch) ======= */
+const pinIco='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+function renderPage(){
+  $('#mq').innerHTML=CONFIG.services.map(s=>`<span>${lz(s).name}</span><i>✦</i>`).join('').repeat(4);
+  $('#svcGrid').innerHTML=CONFIG.services.map((s0,i)=>{const s=lz(s0);return`<article class="svc reveal"><span class="n">${ad('0'+(i+1))} · ${hm(s.dur)}</span><h3>${s.name}</h3><p>${s.desc}</p><div class="meta"><div><small>${tr('from')}</small><span class="price">${fmt(s.price)}</span><small>${tr('depBook')(fmt(depOf(s.price)))}</small></div><button class="go" data-book="${s.id}" aria-label="${s.name}">${isAr()?'←':'→'}</button></div></article>`}).join('');
+  $('#brGrid').innerHTML=CONFIG.branches.map(b0=>{const b=lz(b0);return`<div class="br reveal"><span class="pin">${pinIco}</span><h3>${b.name}</h3>${isAr()?'':`<span class="ar" dir="rtl">${b0.ar.name}</span>`}<small>${b.area}</small><a class="tel" dir="ltr" href="tel:${b.phone}">${b.phone.replace(/(\d{3})(\d{4})(\d{4})/,'$1 $2 $3')}</a><div class="acts"><button class="chip g" data-book-branch="${b.id}">${tr('bookHere')}</button><a class="chip" target="_blank" rel="noopener" href="https://wa.me/2${b.phone}">${tr('wa')}</a><a class="chip" target="_blank" rel="noopener" href="${maps(b0)}">${tr('dir')}</a></div></div>`}).join('');
+  $('#faqList').innerHTML=FAQ[LANG].map(([q,a])=>`<div class="q reveal"><button aria-expanded="false">${q}<span>+</span></button><div><p><span>${a}</span></p></div></div>`).join('');
+  $('#fSince').innerHTML=tr('since')(CONFIG.since?ad(CONFIG.since):tr('addYear'));
+  $('#fBranches').innerHTML=CONFIG.branches.map(b0=>`<li><a target="_blank" rel="noopener" href="${maps(b0)}">${lz(b0).name}</a><a dir="ltr" href="tel:${b0.phone}">${b0.phone}</a></li>`).join('');
+  $('#fHours').textContent=tr('hours')(t12(CONFIG.hours.open*60),t12(CONFIG.hours.close*60),CONFIG.closedDays.map(d=>tr('days')[d]).join('، '));
+  $$('[data-count]').forEach(c=>{if(c.dataset.done)c.textContent=num(+c.dataset.count)});
+  $$('#svcGrid .reveal,#brGrid .reveal,#faqList .reveal').forEach(watch);
+}
 
 /* ======= booking engine ======= */
-const NAMES=['Branch','Treatment','Date & time','Your details','Deposit'];
-let S;
+let S,LAST;
 function reset(){S={step:0,branch:null,svcs:new Set(),prods:new Set(),date:null,time:null,info:{},pay:'card',agreed:false};$('#bForm').reset();$('#agree').checked=false;$$('.f.bad').forEach(f=>f.classList.remove('bad'))}
 const svcTotal=()=>[...S.svcs].reduce((a,id)=>a+svc(id).price,0),prodTotal=()=>[...S.prods].reduce((a,id)=>a+prod(id).price,0);
 const deposit=()=>depOf(svcTotal()),dueNow=()=>deposit()+prodTotal(),dur=()=>[...S.svcs].reduce((a,id)=>a+svc(id).dur,0);
 const opt=(type,name,val,title,sub,right,sel)=>`<label class="opt${sel?' sel':''}"><input type="${type}" name="${name}" value="${val}"${sel?' checked':''}><span class="ck"></span><span class="t"><b>${title}</b><small>${sub}</small></span>${right?`<span class="r">${right}</span>`:''}</label>`;
 function renderOpts(){
-  $('#bBranches').innerHTML=CONFIG.branches.map(b=>opt('radio','branch',b.id,b.name+` <span class="ar" style="font-size:15px;margin-left:6px">${b.ar}</span>`,b.area+' · '+b.phone,'',S.branch===b.id)).join('');
-  $('#bSvcs').innerHTML=CONFIG.services.map(s=>opt('checkbox','svc',s.id,s.name,hm(s.dur)+' · '+fmt(depOf(s.price))+' deposit',fmt(s.price),S.svcs.has(s.id))).join('');
-  $('#bProds').innerHTML=CONFIG.products.map(p=>opt('checkbox','prod',p.id,p.name,p.sub,fmt(p.price),S.prods.has(p.id))).join('');
-  $('#bPay').innerHTML=CONFIG.pay.map(p=>opt('radio','pay',p.id,p.name,p.sub,'',S.pay===p.id)).join('');
+  $('#bBranches').innerHTML=CONFIG.branches.map(b0=>{const b=lz(b0);return opt('radio','branch',b.id,b.name+(isAr()?'':` <span class="ar" style="font-size:15px;margin-left:6px">${b0.ar.name}</span>`),`${b.area} · <span dir="ltr">${b.phone}</span>`,'',S.branch===b.id)}).join('');
+  $('#bSvcs').innerHTML=CONFIG.services.map(s0=>{const s=lz(s0);return opt('checkbox','svc',s.id,s.name,hm(s.dur)+' · '+tr('depBook')(fmt(depOf(s.price))),fmt(s.price),S.svcs.has(s.id))}).join('');
+  $('#bProds').innerHTML=CONFIG.products.map(p0=>{const p=lz(p0);return opt('checkbox','prod',p.id,p.name,p.sub,fmt(p.price),S.prods.has(p.id))}).join('');
+  $('#bPay').innerHTML=CONFIG.pay.map(p0=>{const p=lz(p0);return opt('radio','pay',p.id,p.name,p.sub,'',S.pay===p.id)}).join('');
 }
 function slots(k){
   const {open,close,step}=CONFIG.hours,d=dur(),now=new Date(),out=[],taken=load().filter(b=>b.branch===S.branch&&b.date===k);
@@ -500,9 +596,9 @@ function slots(k){
     out.push({m,ok:!(busy||clash||past)});
   }return out}
 function renderDates(){
-  const now=new Date();let h='';
+  const now=new Date(),lc=isAr()?'ar-EG':'en-US';let h='';
   for(let i=0;i<CONFIG.daysAhead;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),k=iso(d),ok=!CONFIG.closedDays.includes(d.getDay())&&slots(k).some(s=>s.ok);
-    h+=`<button class="d${S.date===k?' sel':''}" data-date="${k}"${ok?'':' disabled'}><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-US',{month:'short'})}</small></button>`}
+    h+=`<button class="d${S.date===k?' sel':''}" data-date="${k}"${ok?'':' disabled'}><small>${tr('days')[d.getDay()]}</small><b>${ad(d.getDate())}</b><small>${d.toLocaleDateString(lc,{month:'short'})}</small></button>`}
   const box=$('#bDates');box.innerHTML=h;
   if(S.date&&!$(`[data-date="${S.date}"]:not(:disabled)`,box))S.date=null;
   if(!S.date){const f=$('.d:not(:disabled)',box);if(f){S.date=f.dataset.date;f.classList.add('sel')}}
@@ -510,52 +606,47 @@ function renderDates(){
 function renderSlots(){
   const list=S.date?slots(S.date):[];
   if(S.time!=null&&!list.some(s=>s.m===S.time&&s.ok))S.time=null;
-  $('#bSlots').innerHTML=list.map(s=>`<button class="sl${S.time===s.m?' sel':''}" data-time="${s.m}"${s.ok?'':' disabled'}>${t12(s.m)}</button>`).join('')||'<p class="note" style="grid-column:1/-1">No availability for this combination — try another date, branch or fewer treatments.</p>';
-  $('#slotHint').textContent=`${hm(dur())} session at ${branch(S.branch).name}. Times shown in Cairo time.`;foot()}
+  $('#bSlots').innerHTML=list.map(s=>`<button class="sl${S.time===s.m?' sel':''}" data-time="${s.m}"${s.ok?'':' disabled'}>${t12(s.m)}</button>`).join('')||`<p class="note" style="grid-column:1/-1">${tr('none')}</p>`;
+  $('#slotHint').textContent=tr('hint')(hm(dur()),branch(S.branch).name);foot()}
 function renderSum(){
-  const rows=[...[...S.svcs].map(id=>[svc(id).name,fmt(svc(id).price)]),...[...S.prods].map(id=>[prod(id).name+' (paid now)',fmt(prod(id).price)])];
+  const rows=[...[...S.svcs].map(id=>[svc(id).name,fmt(svc(id).price)]),...[...S.prods].map(id=>[prod(id).name+tr('paidNow'),fmt(prod(id).price)])];
   $('#bSum').innerHTML=`<div class="row" style="color:var(--gold2)"><span>${branch(S.branch).name} · ${dLong(S.date)} · ${t12(S.time)}</span></div>`+rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')+
-  `<div class="row tot"><span>Treatment total</span><b>${fmt(svcTotal())}</b></div><div class="row"><span>Deposit · deducted on the day</span><b>${fmt(deposit())}</b></div><div class="row"><span>Balance at branch</span><b>${fmt(svcTotal()-deposit())}</b></div><div class="row tot"><span>Due now</span><span class="due">${fmt(dueNow())}</span></div>`;
+  `<div class="row tot"><span>${tr('tTotal')}</span><b>${fmt(svcTotal())}</b></div><div class="row"><span>${tr('dep')}</span><b>${fmt(deposit())}</b></div><div class="row"><span>${tr('bal')}</span><b>${fmt(svcTotal()-deposit())}</b></div><div class="row tot"><span>${tr('due')}</span><span class="due">${fmt(dueNow())}</span></div>`;
   payNote()}
-function payNote(){
-  const n={card:'You’ll complete payment on a secure, encrypted checkout. Your booking is <b>confirmed instantly</b>.',
-    wallet:'Approve the payment from your mobile wallet. Your booking is <b>confirmed instantly</b>.',
-    instapay:`Transfer to <b>${CONFIG.instapay}</b> and send the receipt on WhatsApp. Your slot is <b>held for 2 hours</b>.`,
-    fawry:'You’ll receive a Fawry reference code. Pay at any outlet within <b>24 hours</b> to keep your slot.'}[S.pay];
-  $('#payNote').innerHTML=n+(CONFIG.paymentEndpoint?'':'<br><br><b>Demo mode</b> — no real charge is made until a payment gateway is connected.')}
+function payNote(){$('#payNote').innerHTML=tr('notes')[S.pay](CONFIG.instapay)+(CONFIG.paymentEndpoint?'':tr('demo'))}
 function valid(n){return[!!S.branch,S.svcs.size>0,!!S.date&&S.time!=null,true,S.agreed][n]}
 function foot(){
-  const n=S.step;$('.pf').style.display=n>4?'none':'';$('#back').style.display=n?'':'none';
-  $('#ftxt').innerHTML=S.svcs.size?`Deposit due now<b>${fmt(dueNow())}</b>`:'Deposit due now<b>—</b>';
-  const nx=$('#next');nx.textContent=n===4?`Pay ${fmt(dueNow())}`:'Continue';nx.disabled=!valid(n)}
+  const n=S.step;$('.pf').style.display=n>4?'none':'';$('#back').style.display=n?'':'none';$('#back').textContent=tr('back');
+  $('#ftxt').innerHTML=tr('dueFoot')+`<b>${S.svcs.size?fmt(dueNow()):'—'}</b>`;
+  const nx=$('#next');nx.textContent=n===4?tr('pay')(fmt(dueNow())):tr('cont');nx.disabled=!valid(n)}
 function go(n){
   S.step=n;$$('.pane').forEach((p,i)=>p.classList.toggle('on',i===n));$$('.prog i').forEach((b,i)=>b.classList.toggle('on',i<=n));
-  $('#stepName').textContent=n<5?`Step ${n+1} of 5 · ${NAMES[n]}`:'Booking complete';
+  $('#stepName').textContent=n<5?tr('step')(n+1,tr('steps')[n]):tr('done');
   if(n===2)renderDates();if(n===4)renderSum();$('.pb').scrollTop=0;foot()}
 function checkForm(){
   const v=id=>$('#'+id).value.trim(),R={fName:v('fName').length>1,fPhone:/^(\+?20|0)?1[0125]\d{8}$/.test(v('fPhone').replace(/[\s-]/g,'')),fEmail:!v('fEmail')||/^\S+@\S+\.\S+$/.test(v('fEmail'))};
   let ok=true;for(const k in R){$('#'+k).closest('.f').classList.toggle('bad',!R[k]);ok=ok&&R[k]}
   if(ok)S.info={name:v('fName'),phone:v('fPhone'),email:v('fEmail'),notes:v('fNotes')};return ok}
 async function pay(){
-  const proc=$('.proc'),b={ref:'INK-'+Math.random().toString(36).slice(2,7).toUpperCase(),branch:S.branch,date:S.date,start:S.time,end:S.time+dur(),services:[...S.svcs],products:[...S.prods],total:svcTotal(),deposit:deposit(),paidNow:dueNow(),payMethod:S.pay,status:['card','wallet'].includes(S.pay)?'confirmed':'pending',...S.info,created:new Date().toISOString()};
+  const proc=$('.proc'),b={ref:'INK-'+Math.random().toString(36).slice(2,7).toUpperCase(),lang:LANG,branch:S.branch,date:S.date,start:S.time,end:S.time+dur(),services:[...S.svcs],products:[...S.prods],total:svcTotal(),deposit:deposit(),paidNow:dueNow(),payMethod:S.pay,status:['card','wallet'].includes(S.pay)?'confirmed':'pending',...S.info,created:new Date().toISOString()};
   proc.classList.add('on');
   try{
     if(CONFIG.paymentEndpoint){const r=await fetch(CONFIG.paymentEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}),j=await r.json();if(j.checkoutUrl){location.href=j.checkoutUrl;return}}
     else await new Promise(r=>setTimeout(r,2000));
     store(b);done(b)
-  }catch(e){alert('We couldn’t start the payment. Please try again or call the branch.')}finally{proc.classList.remove('on')}}
+  }catch(e){alert(tr('err'))}finally{proc.classList.remove('on')}}
 function done(b){
-  const br=branch(b.branch),ok=b.status==='confirmed',names=b.services.map(id=>svc(id).name).join(' + '),first=b.name.split(' ')[0],pm=CONFIG.pay.find(p=>p.id===b.payMethod).name;
-  const msg=`Hello Inklinic ${br.name}! Booking ${b.ref}: ${names} on ${dLong(b.date)} at ${t12(b.start)}. Name: ${b.name}. Deposit ${fmt(b.paidNow)} via ${pm}.`;
+  LAST=b;const br=branch(b.branch),ok=b.status==='confirmed',names=b.services.map(id=>svc(id).name).join(' + '),first=b.name.split(' ')[0],pm=lz(CONFIG.pay.find(p=>p.id===b.payMethod)).name;
+  const msg=tr('msg')(br.name,b.ref,names,dLong(b.date),t12(b.start),b.name,fmt(b.paidNow),pm);
   $('#bDone').innerHTML=`<svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg>
-  <p class="eyebrow">${ok?'Deposit received':'Slot reserved'}</p><h3 style="margin-top:12px">${ok?'You’re booked, '+first+'.':'Almost there, '+first+'.'}</h3><p class="ref gold">${b.ref}</p>
-  <div class="sum"><div class="row"><span>Treatment</span><b>${names}</b></div><div class="row"><span>Branch</span><b>${br.name}</b></div><div class="row"><span>Date</span><b>${dLong(b.date)}</b></div><div class="row"><span>Time</span><b>${t12(b.start)} – ${t12(b.end)}</b></div><div class="row tot"><span>${ok?'Paid':'To pay'} (${pm})</span><b>${fmt(b.paidNow)}</b></div><div class="row"><span>Balance at branch</span><b>${fmt(b.total-b.deposit)}</b></div></div>
-  ${ok?'<p class="note">A reminder will reach you on WhatsApp 24 hours before. Need to move it? Message us at least 48 hours ahead.</p>':`<p class="note">${b.payMethod==='instapay'?`Transfer <b>${fmt(b.paidNow)}</b> to <b>${CONFIG.instapay}</b> and send the receipt to the branch on WhatsApp within 2 hours.`:`Your Fawry reference is <b>${String(hash(b.ref)).slice(0,9)}</b>. Pay <b>${fmt(b.paidNow)}</b> at any Fawry outlet within 24 hours.`}</p>`}
-  <div class="cta"><button class="btn btn-gold" id="ics">Add to calendar</button><a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/2${br.phone}?text=${encodeURIComponent(msg)}">WhatsApp ${br.name}</a></div>`;
+  <p class="eyebrow">${ok?tr('okEye'):tr('pendEye')}</p><h3 style="margin-top:12px">${ok?tr('okH')(first):tr('pendH')(first)}</h3><p class="ref gold" dir="ltr">${b.ref}</p>
+  <div class="sum"><div class="row"><span>${tr('rT')}</span><b>${names}</b></div><div class="row"><span>${tr('rB')}</span><b>${br.name}</b></div><div class="row"><span>${tr('rD')}</span><b>${dLong(b.date)}</b></div><div class="row"><span>${tr('rTm')}</span><b>${t12(b.start)} – ${t12(b.end)}</b></div><div class="row tot"><span>${ok?tr('rPaid')(pm):tr('rTo')(pm)}</span><b>${fmt(b.paidNow)}</b></div><div class="row"><span>${tr('bal')}</span><b>${fmt(b.total-b.deposit)}</b></div></div>
+  <p class="note">${ok?tr('okNote'):b.payMethod==='instapay'?tr('ipNote')(fmt(b.paidNow),CONFIG.instapay):tr('fwNote')(String(hash(b.ref)).slice(0,9),fmt(b.paidNow))}</p>
+  <div class="cta"><button class="btn btn-gold" id="ics">${tr('cal')}</button><a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/2${br.phone}?text=${encodeURIComponent(msg)}">${tr('waB')(br.name)}</a></div>`;
   $('#ics').onclick=()=>ics(b,names,br);go(5)}
 function ics(b,names,br){
   const f=m=>b.date.replace(/-/g,'')+'T'+p2(Math.floor(m/60))+p2(m%60)+'00';
-  const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Inklinic//Booking//EN','BEGIN:VEVENT','UID:'+b.ref+'@inklinic','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(b.start),'DTEND:'+f(b.end),'SUMMARY:Inklinic · '+names,'LOCATION:Inklinic '+br.name+' — '+br.area,'DESCRIPTION:Booking '+b.ref+'. To reschedule call '+br.phone+' (48h notice).','BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Inklinic appointment tomorrow','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const s=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Inklinic//Booking//EN','BEGIN:VEVENT','UID:'+b.ref+'@inklinic','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(b.start),'DTEND:'+f(b.end),'SUMMARY:Inklinic · '+names,'LOCATION:Inklinic '+br.name+' — '+br.area,'DESCRIPTION:Booking '+b.ref+' · '+br.phone,'BEGIN:VALARM','TRIGGER:-PT24H','ACTION:DISPLAY','DESCRIPTION:Inklinic','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));a.download=b.ref+'.ics';a.click()}
 function openBook(o={}){
   if(!S||S.step===5)reset();if(o.branch)S.branch=o.branch;if(o.svc)S.svcs.add(o.svc);
@@ -577,6 +668,21 @@ panel.addEventListener('click',e=>{const d=e.target.closest('.d'),s=e.target.clo
   if(s&&!s.disabled){S.time=+s.dataset.time;$$('.sl').forEach(x=>x.classList.toggle('sel',x===s));foot()}});
 $('#next').onclick=()=>{const n=S.step;if(n===3&&!checkForm())return;if(n===4)return pay();go(n+1)};
 $('#back').onclick=()=>go(S.step-1);
+
+/* ======= language switch (EN / AR) ======= */
+function setLang(l){
+  LANG=l==='ar'?'ar':'en';const ar=isAr(),html=document.documentElement;html.lang=LANG;html.dir=ar?'rtl':'ltr';
+  $$('[data-t]').forEach(e=>{if(e.dataset.en==null)e.dataset.en=e.innerHTML;e.innerHTML=ar?(AR[e.dataset.t]??e.dataset.en):e.dataset.en});
+  $$('[data-tp]').forEach(e=>{if(e.dataset.enp==null)e.dataset.enp=e.placeholder;e.placeholder=ar?AR[e.dataset.tp]:e.dataset.enp});
+  document.title=tr('title');$('#langBtn').textContent=tr('langBtn');
+  try{localStorage.setItem('ink_lang',LANG)}catch(e){}
+  try{const u=new URL(location.href);ar?u.searchParams.set('lang','ar'):u.searchParams.delete('lang');history.replaceState(null,'',u)}catch(e){}
+  renderPage();
+  if(S){renderOpts();if(S.step===5&&LAST)done(LAST);else go(S.step)}
+}
+$('#langBtn').onclick=()=>setLang(isAr()?'en':'ar');
+let saved;try{saved=localStorage.getItem('ink_lang')}catch(e){}
+setLang(new URLSearchParams(location.search).get('lang')||saved||((navigator.language||'').startsWith('ar')?'ar':'en'));
 </script>
 </body>
 </html>
